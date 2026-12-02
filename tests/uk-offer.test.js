@@ -44,6 +44,20 @@ test('monitoring base prices and separate extended coverage are visible', () => 
   assert.match(html, /24\/7[^<]*separately costed/i);
 });
 
+test('sales letter sells the file, the clock and the scope gate without inventing proof', () => {
+  const html = read('uk-evidence-review.html');
+  assert.match(html, /Get the security file your next client is asking for/);
+  assert.match(html, /10 working days from written scope sign-off/);
+  assert.match(html, /50% on written scope acceptance and 50% on readout/);
+  assert.match(html, /Question map/);
+  assert.match(html, /Partner one-pager/);
+  assert.match(html, /Fix sequence/);
+  assert.match(html, /we say so before invoicing and we do not start/);
+  assert.match(html, /We do not have a UK case study for this review yet/);
+  assert.match(html, /£320 for 0–9 staff/);
+  assert.doesNotMatch(html, /worth £|guaranteed to pass|UK firms already use this/i);
+});
+
 test('offer is linked from homepage and discoverable in sitemap', () => {
   assert.match(read('index.html'), /href="uk-evidence-review\.html"/);
   assert.match(read('sitemap.xml'), /https:\/\/glctechsec\.com\/uk-evidence-review\.html/);
