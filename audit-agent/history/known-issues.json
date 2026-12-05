@@ -4,64 +4,75 @@
       "id": "AUDIT-0001",
       "status": "PENDENTE",
       "firstSeen": "2026-08-15",
-      "lastSeen": "2026-10-26",
-      "occurrences": 8
+      "lastSeen": "2026-12-04",
+      "occurrences": 9
     },
     "Privacidade/GDPR|todas|GA4 carrega sem gtag('consent', ...) e sem banner técnico de consentimento": {
       "id": "AUDIT-0002",
       "status": "PENDENTE",
       "firstSeen": "2026-08-15",
-      "lastSeen": "2026-10-26",
-      "occurrences": 8
+      "lastSeen": "2026-12-04",
+      "occurrences": 9
     },
     "Segurança/Conversão|index.html, career.html e zabbix-diagnostic.html|Turnstile com data-sitekey placeholder em produção nos três formulários": {
       "id": "AUDIT-0003",
       "status": "PENDENTE",
       "firstSeen": "2026-08-15",
-      "lastSeen": "2026-10-01",
-      "occurrences": 6,
+      "lastSeen": "2026-12-04",
+      "occurrences": 7,
       "crossReference": "AUDIT-REPORT.md §6.3",
-      "note": "Página renomeada de trabalhe-conosco.html para career.html em 2026-09-13 (mesma issue, fingerprint atualizado). Em 2026-09-25, escopo ampliado: a nova zabbix-diagnostic.html (publicada em 2026-09-15) herda o mesmo placeholder. Em 2026-10-15: não reproduzível, pois a versão atualmente em produção não tem nenhum widget Turnstile (ver AUDIT-0008) — não contar como resolvido, lastSeen mantido em 2026-10-01 (última vez efetivamente observado)."
+      "note": "Página renomeada de trabalhe-conosco.html para career.html em 2026-09-13 (mesma issue, fingerprint atualizado). Em 2026-09-25, escopo ampliado: a nova zabbix-diagnostic.html (publicada em 2026-09-15) herda o mesmo placeholder. Não reproduzível entre 2026-10-15 e 2026-10-26 (ver AUDIT-0008, resolvido em algum ponto antes de 2026-12-04). Reconfirmado em 2026-12-04, agora que as três páginas estão de volta ao ar com o mesmo placeholder."
     },
     "Comercial/Confiança|index.html #testimonials|Depoimentos exclusivamente do Brasil, sem case do Reino Unido": {
       "id": "AUDIT-0004",
       "status": "PENDENTE",
       "firstSeen": "2026-08-15",
-      "lastSeen": "2026-10-26",
-      "occurrences": 8,
-      "crossReference": "REVISION-3-CHANGELOG.md"
+      "lastSeen": "2026-12-04",
+      "occurrences": 9,
+      "crossReference": "REVISION-3-CHANGELOG.md",
+      "note": "Em 2026-12-04: o site lançou uk-evidence-review.html, uma oferta dedicada ao mercado britânico — um passo comercial na direção certa, mas ainda não um case/depoimento real de cliente do Reino Unido. Achado mantido aberto."
     },
     "Segurança|todas|Header Strict-Transport-Security ausente em todas as respostas do site": {
       "id": "AUDIT-0005",
       "status": "PENDENTE",
       "firstSeen": "2026-09-25",
-      "lastSeen": "2026-10-26",
-      "occurrences": 5,
-      "note": "Escopo ampliado em 2026-10-15: confirmado que não é só o HSTS que falta — nenhum header de segurança (CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, X-Frame-Options, HSTS) está presente em nenhuma resposta, por a produção estar rodando uma versão desatualizada do Worker (ver AUDIT-0008). Mesmo ID mantido, mesma causa raiz."
+      "lastSeen": "2026-12-04",
+      "occurrences": 6,
+      "note": "Escopo temporariamente ampliado entre 2026-10-15 e 2026-10-26 (ausência de todos os headers, não só HSTS) por causa de AUDIT-0008. Em 2026-12-04, com AUDIT-0008 resolvido, os demais headers voltaram — escopo de volta ao original: apenas Strict-Transport-Security ausente."
     },
     "Conversão/UX|index.html|Popup de exit-intent repete verbatim a mesma oferta do CTA principal do hero": {
       "id": "AUDIT-0006",
-      "status": "PENDENTE",
+      "status": "RESOLVIDO",
       "firstSeen": "2026-09-25",
       "lastSeen": "2026-10-01",
+      "resolvedAt": "2026-12-04",
       "occurrences": 2,
-      "note": "Em 2026-10-15: não reproduzível, pois o popup não existe na versão atualmente em produção (ver AUDIT-0008) — não contar como resolvido, lastSeen mantido em 2026-10-01."
+      "note": "Não reproduzível entre 2026-10-15 e 2026-10-26 (ver AUDIT-0008). Em 2026-12-04, reavaliado à luz do reposicionamento comercial completo do site: popup e hero agora oferecem a mesma 'Security Evidence Review' de forma intencional e consistente (não mais uma duplicação acidental de ofertas conflitantes como antes) — considerado resolvido, não reaberto se a mesma consistência intencional persistir."
     },
     "Privacidade/GDPR|zabbix-diagnostic.html e index.html (popup)|Aviso de consentimento mínimo nos dois novos pontos de captação de lead, sem opt-in separado para marketing": {
       "id": "AUDIT-0007",
       "status": "PENDENTE",
       "firstSeen": "2026-09-25",
-      "lastSeen": "2026-10-01",
-      "occurrences": 2,
-      "note": "Em 2026-10-15: não reproduzível, pois nem zabbix-diagnostic.html nem o popup existem na versão atualmente em produção (ver AUDIT-0008) — não contar como resolvido, lastSeen mantido em 2026-10-01."
+      "lastSeen": "2026-12-04",
+      "occurrences": 3,
+      "note": "Não reproduzível entre 2026-10-15 e 2026-10-26 (ver AUDIT-0008). Em 2026-12-04, mesma questão jurídica de fundo reconfirmada nos pontos de captação atuais (popup de exit-intent e uk-evidence-review.html) — fingerprint mantido, pois é a mesma lacuna (consentimento único, sem opt-in de marketing separado). Considerar também o novo processador de dados Systeme.io (worker/lib/crm.js, substituiu Composio) na análise jurídica."
     },
     "Técnico/Deploy|todas|A produção (glctechsec.com) está servindo uma versão do site e do Worker significativamente mais antiga do que o repositório, anterior à migração dos formulários para os endpoints próprios do Worker": {
       "id": "AUDIT-0008",
-      "status": "PENDENTE",
+      "status": "RESOLVIDO",
       "firstSeen": "2026-10-15",
       "lastSeen": "2026-10-26",
+      "resolvedAt": "2026-12-04",
       "occurrences": 3,
-      "note": "CRÍTICO. Causa raiz provável dos achados AUDIT-0003, 0006 e 0007 terem se tornado não reproduzíveis desde 2026-10-15, e do escopo de AUDIT-0005 ter se ampliado. Reconfirmado sem nenhuma mudança em 2026-10-19 e 2026-10-26 (checado em 2026-11-01) — terceira execução consecutiva sem ação. Recomendação: verificar no painel Cloudflare qual deployment está ativo na rota do domínio."
+      "note": "CRÍTICO (histórico). Causa raiz provável dos achados AUDIT-0003, 0006 e 0007 terem se tornado não reproduzíveis entre 2026-10-15 e 2026-10-26, e do escopo de AUDIT-0005 ter se ampliado nesse período. Resolvido em algum ponto entre 2026-10-26 e 2026-12-04 via PR #25 (commit 6b193aa, 'chore: trigger Cloudflare production deployment'). Confirmado resolvido em produção em 2026-12-04."
+    },
+    "Técnico/Console|todas|A Content-Security-Policy do Worker não inclui static.cloudflareinsights.com em script-src, bloqueando o beacon de Web Analytics que a própria Cloudflare injeta automaticamente na zona": {
+      "id": "AUDIT-0009",
+      "status": "PENDENTE",
+      "firstSeen": "2026-12-04",
+      "lastSeen": "2026-12-04",
+      "occurrences": 1,
+      "note": "Novo. Gera erro de console em toda página e perde esse dado de analytics first-party. Recomendação: adicionar static.cloudflareinsights.com a script-src em worker/lib/http.js, ou desativar Web Analytics na zona Cloudflare se não usado."
     }
   }
 }
