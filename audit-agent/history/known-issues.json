@@ -4,22 +4,22 @@
       "id": "AUDIT-0001",
       "status": "PENDENTE",
       "firstSeen": "2026-08-15",
-      "lastSeen": "2026-12-04",
-      "occurrences": 9
+      "lastSeen": "2026-12-07",
+      "occurrences": 10
     },
     "Privacidade/GDPR|todas|GA4 carrega sem gtag('consent', ...) e sem banner técnico de consentimento": {
       "id": "AUDIT-0002",
       "status": "PENDENTE",
       "firstSeen": "2026-08-15",
-      "lastSeen": "2026-12-04",
-      "occurrences": 9
+      "lastSeen": "2026-12-07",
+      "occurrences": 10
     },
     "Segurança/Conversão|index.html, career.html e zabbix-diagnostic.html|Turnstile com data-sitekey placeholder em produção nos três formulários": {
       "id": "AUDIT-0003",
       "status": "PENDENTE",
       "firstSeen": "2026-08-15",
-      "lastSeen": "2026-12-04",
-      "occurrences": 7,
+      "lastSeen": "2026-12-07",
+      "occurrences": 8,
       "crossReference": "AUDIT-REPORT.md §6.3",
       "note": "Página renomeada de trabalhe-conosco.html para career.html em 2026-09-13 (mesma issue, fingerprint atualizado). Em 2026-09-25, escopo ampliado: a nova zabbix-diagnostic.html (publicada em 2026-09-15) herda o mesmo placeholder. Não reproduzível entre 2026-10-15 e 2026-10-26 (ver AUDIT-0008, resolvido em algum ponto antes de 2026-12-04). Reconfirmado em 2026-12-04, agora que as três páginas estão de volta ao ar com o mesmo placeholder."
     },
@@ -27,8 +27,8 @@
       "id": "AUDIT-0004",
       "status": "PENDENTE",
       "firstSeen": "2026-08-15",
-      "lastSeen": "2026-12-04",
-      "occurrences": 9,
+      "lastSeen": "2026-12-07",
+      "occurrences": 10,
       "crossReference": "REVISION-3-CHANGELOG.md",
       "note": "Em 2026-12-04: o site lançou uk-evidence-review.html, uma oferta dedicada ao mercado britânico — um passo comercial na direção certa, mas ainda não um case/depoimento real de cliente do Reino Unido. Achado mantido aberto."
     },
@@ -36,8 +36,8 @@
       "id": "AUDIT-0005",
       "status": "PENDENTE",
       "firstSeen": "2026-09-25",
-      "lastSeen": "2026-12-04",
-      "occurrences": 6,
+      "lastSeen": "2026-12-07",
+      "occurrences": 7,
       "note": "Escopo temporariamente ampliado entre 2026-10-15 e 2026-10-26 (ausência de todos os headers, não só HSTS) por causa de AUDIT-0008. Em 2026-12-04, com AUDIT-0008 resolvido, os demais headers voltaram — escopo de volta ao original: apenas Strict-Transport-Security ausente."
     },
     "Conversão/UX|index.html|Popup de exit-intent repete verbatim a mesma oferta do CTA principal do hero": {
@@ -53,8 +53,8 @@
       "id": "AUDIT-0007",
       "status": "PENDENTE",
       "firstSeen": "2026-09-25",
-      "lastSeen": "2026-12-04",
-      "occurrences": 3,
+      "lastSeen": "2026-12-07",
+      "occurrences": 4,
       "note": "Não reproduzível entre 2026-10-15 e 2026-10-26 (ver AUDIT-0008). Em 2026-12-04, mesma questão jurídica de fundo reconfirmada nos pontos de captação atuais (popup de exit-intent e uk-evidence-review.html) — fingerprint mantido, pois é a mesma lacuna (consentimento único, sem opt-in de marketing separado). Considerar também o novo processador de dados Systeme.io (worker/lib/crm.js, substituiu Composio) na análise jurídica."
     },
     "Técnico/Deploy|todas|A produção (glctechsec.com) está servindo uma versão do site e do Worker significativamente mais antiga do que o repositório, anterior à migração dos formulários para os endpoints próprios do Worker": {
@@ -70,8 +70,8 @@
       "id": "AUDIT-0009",
       "status": "PENDENTE",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-04",
-      "occurrences": 1,
+      "lastSeen": "2026-12-07",
+      "occurrences": 2,
       "note": "Novo. Gera erro de console em toda página e perde esse dado de analytics first-party. Recomendação: adicionar static.cloudflareinsights.com a script-src em worker/lib/http.js, ou desativar Web Analytics na zona Cloudflare se não usado."
     }
   }
