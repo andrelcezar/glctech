@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatório Semanal — Auditoria GLCTechSec Europe — 2026-12-14</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; background:#f4f4f6; color:#1f1f24; margin:0; padding:0; }
+  .wrap { max-width: 760px; margin: 0 auto; background:#ffffff; }
+  .header { background:#2d2d2d; color:#fff; padding:32px 40px; }
+  .header .label { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#e6262c; font-weight:700; margin:0 0 8px; }
+  .header h1 { margin:0; font-size:22px; line-height:1.3; }
+  .header .meta { margin-top:10px; font-size:13px; color:#c9c9c9; }
+  .content { padding: 32px 40px 48px; }
+  h2 { font-size:15px; text-transform:uppercase; letter-spacing:.06em; color:#e6262c; border-bottom:2px solid #eee; padding-bottom:8px; margin:32px 0 14px; }
+  h2:first-of-type { margin-top:0; }
+  h3 { font-size:14px; color:#2d2d2d; margin:20px 0 8px; }
+  p { line-height:1.6; font-size:14px; }
+  table { width:100%; border-collapse: collapse; font-size:13px; margin: 8px 0 16px; }
+  th, td { border:1px solid #e2e2e6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#f7f7f9; font-weight:700; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:3px; font-size:11px; font-weight:700; text-transform:uppercase; }
+  .sev-alto { background:#fde8e8; color:#b3261e; }
+  .sev-medio { background:#fff3cd; color:#8a6100; }
+  .sev-baixo { background:#e7f4e8; color:#1f7a2e; }
+  .finding { background:#fafafa; border:1px solid #eee; border-left:4px solid #e6262c; border-radius:4px; padding:14px 16px; margin:10px 0 20px; font-size:13px; }
+  .finding pre { white-space:pre-wrap; font-family: inherit; margin:0; line-height:1.7; }
+  .note { font-size:12px; color:#777; background:#f7f7f9; border-radius:4px; padding:10px 14px; margin-top:8px; }
+  .footer { padding:20px 40px; font-size:11px; color:#999; border-top:1px solid #eee; }
+  ul, ol { font-size:14px; line-height:1.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <p class="label">GLCTechSec Europe · Agente de Auditoria Contínua</p>
+    <h1>Relatório Semanal — Auditoria do Site</h1>
+    <p class="meta">Período: 2026-12-14 (referente ao intervalo desde 2026-12-07) · glctechsec.com · Execução semanal</p>
+  </div>
+
+  <div class="content">
+    <h2>Resumo executivo</h2>
+    <p>Semana sem nenhuma mudança — nem no repositório, nem em produção. Todos os 6 achados pendentes/jurídicos
+    (AUDIT-0001, 0002, 0003, 0004, 0005, 0007, 0009) foram reconfirmados sem nenhuma alteração de evidência,
+    escopo ou severidade. AUDIT-0006 e AUDIT-0008 seguem RESOLVIDO.</p>
+
+    <h2>Status geral</h2>
+    <table>
+      <tr><th>Eixo</th><th>Status</th></tr>
+      <tr><td>Produção vs. repositório</td><td>Avaliado — sem regressão</td></tr>
+      <tr><td>SEO</td><td>Avaliado</td></tr>
+      <tr><td>Performance</td><td>Avaliado (probe.mjs funcionou)</td></tr>
+      <tr><td>Console / erros de runtime</td><td>Avaliado — AUDIT-0009 reconfirmado</td></tr>
+      <tr><td>Segurança</td><td>Avaliado</td></tr>
+      <tr><td>Privacidade / GDPR</td><td>Avaliado</td></tr>
+      <tr><td>Acessibilidade</td><td>Não avaliado (sem ferramenta dedicada)</td></tr>
+      <tr><td>Conteúdo</td><td>Avaliado — sem mudanças</td></tr>
+      <tr><td>Técnico</td><td>Avaliado</td></tr>
+    </table>
+
+    <h2>Principais descobertas</h2>
+    <p>Nenhum achado novo. Nenhuma mudança de código no repositório nem em produção desde 2026-12-07.</p>
+
+    <h2>Top 5 oportunidades comerciais</h2>
+    <ol>
+      <li>Substituir a chave Turnstile placeholder nos três formulários (AUDIT-0003).</li>
+      <li>Adicionar static.cloudflareinsights.com à CSP (AUDIT-0009) — correção trivial.</li>
+      <li>Adicionar o header Strict-Transport-Security (AUDIT-0005).</li>
+      <li>Decidir sobre Consent Mode / banner de cookies (AUDIT-0002), considerando o processador Systeme.io
+        (AUDIT-0007).</li>
+      <li>Corrigir o loop sitemap → redirect → canonical (AUDIT-0001).</li>
+    </ol>
+
+    <h2>Recomendações</h2>
+    <table>
+      <tr><th>ID</th><th>Categoria</th><th>Problema</th><th>Impacto</th><th>Prioridade</th><th>Esforço</th></tr>
+      <tr>
+        <td>AUDIT-0003</td><td>Segurança / Conversão</td>
+        <td>Turnstile placeholder em três formulários</td>
+        <td><span class="badge sev-medio">Médio</span></td><td>Médio</td><td>Baixo</td>
+      </tr>
+      <tr>
+        <td>AUDIT-0005</td><td>Segurança</td>
+        <td>Header Strict-Transport-Security ausente</td>
+        <td><span class="badge sev-medio">Médio</span></td><td>Médio</td><td>Baixo</td>
+      </tr>
+      <tr>
+        <td>AUDIT-0001</td><td>SEO</td>
+        <td>Sitemap/canonical mismatch (307)</td>
+        <td><span class="badge sev-medio">Médio</span></td><td>Médio</td><td>Baixo</td>
+      </tr>
+      <tr>
+        <td>AUDIT-0002</td><td>Privacidade / GDPR</td>
+        <td>GA4 sem Consent Mode nem banner</td>
+        <td><span class="badge sev-alto">Alto</span></td><td>Alto</td><td>Médio</td>
+      </tr>
+      <tr>
+        <td>AUDIT-0007</td><td>Privacidade / GDPR</td>
+        <td>Consentimento mínimo nos pontos de captação + processador Systeme.io</td>
+        <td><span class="badge sev-medio">Médio</span></td><td>Média</td><td>Baixo–Médio</td>
+      </tr>
+      <tr>
+        <td>AUDIT-0009</td><td>Técnico/Console</td>
+        <td>CSP bloqueia o beacon de Web Analytics da Cloudflare</td>
+        <td><span class="badge sev-baixo">Baixo</span></td><td>Baixo</td><td>Baixo</td>
+      </tr>
+      <tr>
+        <td>AUDIT-0004</td><td>Comercial / Confiança</td>
+        <td>Depoimentos só do Brasil</td>
+        <td><span class="badge sev-baixo">Baixo</span></td><td>Médio</td><td>Alto</td>
+      </tr>
+    </table>
+
+    <p class="note">Detalhe completo de cada achado em
+    <strong>audit-agent/history/runs/2026-12-04-report.html</strong> — reconfirmados nesta execução sem
+    nenhuma alteração.</p>
+
+    <h2>Oportunidades estratégicas</h2>
+    <p>Nenhuma nova nesta execução.</p>
+
+    <h2>Pendências</h2>
+    <p>AUDIT-0001, 0002, 0003, 0004, 0005, 0007, 0009 seguem <strong>PENDENTE</strong>. AUDIT-0006 e AUDIT-0008
+    seguem <strong>RESOLVIDO</strong>.</p>
+
+    <h2>Reincidências</h2>
+    <p>AUDIT-0001, 0002, 0004: 11ª ocorrência. AUDIT-0003: 9ª ocorrência. AUDIT-0005: 8ª ocorrência.
+    AUDIT-0007: 5ª ocorrência. AUDIT-0009: 3ª ocorrência.</p>
+
+    <h2>Evolução</h2>
+    <p>Nenhuma mudança de código no repositório nem em produção desde 2026-12-07 — apenas commits
+    automáticos de estatísticas em main.</p>
+
+    <p class="note">
+      <strong>Nota:</strong> o PR #33 (persistência do histórico da execução de 2026-12-07) ainda está
+      aberto como draft, não mesclado. Esta execução de 2026-12-14 foi construída na mesma branch, em cima
+      do commit daquele PR.
+    </p>
+  </div>
+
+  <div class="footer">
+    Gerado automaticamente pelo Agente de Auditoria Contínua GLCTechSec (skill <code>glctechsec-audit</code>).
+    Enviado de <strong>contact@glctechsec.com</strong>.
+  </div>
+</div>
+</body>
+</html>
