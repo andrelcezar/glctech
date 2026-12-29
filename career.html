@@ -255,9 +255,76 @@
   /* Glyph pseudo-elements (list ticks, arrows) come from the same font as the
      inline icons, so ticks and arrows can never fall back to a system glyph. */
   .fa-glyph::before { -webkit-font-smoothing: antialiased; display: inline-block; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+
+  /* ── NYE POPUP (temporario, remover apos 2027-01-01) ── */
+  .nye-popup-overlay {
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(0,0,0,0.82);
+    display: flex; align-items: center; justify-content: center;
+    padding: 1.5rem;
+  }
+  .nye-popup-overlay[hidden] { display: none; }
+  .nye-popup {
+    position: relative; overflow: hidden;
+    background: var(--dark); border: 1px solid var(--dark-border);
+    border-radius: var(--radius-lg);
+    padding: 3rem 2.5rem 2.2rem;
+    max-width: 420px; width: 100%;
+    text-align: center;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.55);
+  }
+  .nye-popup-close {
+    position: absolute; top: 12px; right: 14px; z-index: 2;
+    background: none; border: none; color: var(--gray-dim);
+    font-size: 24px; line-height: 1; cursor: pointer; padding: 4px 8px;
+  }
+  .nye-popup-close:hover { color: var(--white); }
+  .nye-popup-orbit { position: absolute; top: -70px; right: -70px; width: 180px; height: 180px; pointer-events: none; opacity: .9; }
+  .nye-popup-orbit span { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--red-light); }
+  .nye-popup-orbit span:nth-child(1) { transform: rotate(20deg) scaleY(.4); box-shadow: 0 0 18px var(--red-light); }
+  .nye-popup-orbit span:nth-child(2) { transform: rotate(-15deg) scaleY(.55); border-color: var(--white); opacity: .5; }
+  .nye-popup-orbit span:nth-child(3) { transform: rotate(55deg) scaleY(.3); opacity: .6; }
+  .nye-popup-label { font-family: var(--font-display); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--gray-dim); margin: 0 0 .5rem; position: relative; z-index: 1; }
+  .nye-popup h2 { font-family: var(--font-display); font-size: 2.1rem; font-weight: 800; color: var(--white); margin: 0 0 1.1rem; line-height: 1.1; position: relative; z-index: 1; }
+  .nye-popup h2 span { color: var(--red); }
+  .nye-popup-rule { width: 60px; height: 3px; background: var(--red); margin: 0 auto 1.3rem; border-radius: 2px; position: relative; z-index: 1; }
+  .nye-popup p { font-size: 14px; color: var(--gray-dim); line-height: 1.65; margin: 0; position: relative; z-index: 1; }
+  @media (max-width: 480px) {
+    .nye-popup { padding: 2.6rem 1.6rem 1.8rem; }
+    .nye-popup h2 { font-size: 1.7rem; }
+  }
 </style>
 </head>
 <body>
+<div class="nye-popup-overlay" id="nye-popup-overlay" hidden>
+  <div class="nye-popup" role="dialog" aria-modal="true" aria-labelledby="nye-popup-title">
+    <button type="button" class="nye-popup-close" id="nye-popup-close" aria-label="Close">&times;</button>
+    <div class="nye-popup-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+    <p class="nye-popup-label">Boas Festas</p>
+    <h2 id="nye-popup-title">Feliz <span>2027</span></h2>
+    <div class="nye-popup-rule"></div>
+    <p>A equipe GLCTech Sec deseja a você e à sua empresa um encerramento de ano tranquilo e um 2027 de muita segurança, estabilidade e crescimento.</p>
+  </div>
+</div>
+<script>
+(function () {
+  var CUTOFF = new Date('2027-01-01T00:00:00');
+  if (new Date() >= CUTOFF) return;
+  var KEY = 'glc_nye_popup_dismissed_2026';
+  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+  var overlay = document.getElementById('nye-popup-overlay');
+  var closeBtn = document.getElementById('nye-popup-close');
+  if (!overlay || !closeBtn) return;
+  function hide() {
+    overlay.hidden = true;
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+  }
+  closeBtn.addEventListener('click', hide);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) hide(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+  setTimeout(function () { overlay.hidden = false; }, 600);
+})();
+</script>
 <a class="skip-link" href="#hero">Skip to content</a>
 
 <nav>
